@@ -2,173 +2,303 @@
 <html lang="en-US">
 
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="Bobjoerules, Miles Chase">
-    <meta name="description" content="About Miles Chase">
-    <meta name="author" content="Bobjoerules">
-    <link rel="stylesheet" href="/style.css">
-    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="img/apple touch.png">
-    <title>Miles Chase</title>
-    <style>
-        #extraLinksToggle {
-            background: none;
-            border: none;
-            color: #666666;
-            cursor: pointer;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 44px;
-            min-height: 44px;
-            padding: 10px;
-            margin-top: 6px;
-        }
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="Bobjoerules, Miles Chase">
+  <meta name="description" content="About Miles Chase">
+  <meta name="author" content="Bobjoerules">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="img/apple touch.png">
+  <title>Miles Chase</title>
 
-        #extraLinksToggle svg {
-            width: 22px;
-            height: 14px;
-            stroke: #666666;
-            fill: none;
-            stroke-width: 2.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            transition: transform 0.35s ease;
-        }
+  <!-- Open Graph Fallback (Required by Discord) -->
+  <meta property="og:title" content="Miles Chase" />
+  <meta property="og:url" content="https://bobjoerules.com" />
+  <meta name="theme-color" content="#FFFFFF" />
 
-        #extraLinksToggle.open svg {
-            transform: rotate(180deg);
-        }
+  <!-- Discord Component Embed Payload -->
+  <script id="discord:component-embed" type="application/json">
+    {
+      "component": {
+        "type": 17,
+        "accent_color": 16777215,
+        "spoiler": false,
+        "components": [
+          {
+            "type": 9,
+            "components": [
+              {
+                "type": 10,
+                "content": "# **[Miles Chase · Socials]**\n*Filmmaker, gamer, and professional larper*"
+              }
+            ],
+            "accessory": {
+              "type": 11,
+              "media": {
+                "url": "https://github.com/bobjoerules.png"
+              }
+            }
+          },
+          {
+            "type": 14
+          },
+          {
+            "type": 9,
+            "components": [
+              {
+                "type": 10,
+                "content": "🌐 **Personal Website**\nPortfolio, active projects, photo gallery, films & web tools."
+              }
+            ],
+            "accessory": {
+              "type": 2,
+              "style": 5,
+              "label": "Visit Website",
+              "url": "https://bobjoerules.com"
+            }
+          },
+          {
+            "type": 9,
+            "components": [
+              {
+                "type": 10,
+                "content": "📺 **Film Channel**\nShort films, animations, and polished videos."
+              }
+            ],
+            "accessory": {
+              "type": 2,
+              "style": 5,
+              "label": "See YouTube",
+              "url": "https://www.youtube.com/@bobjoerules"
+            }
+          },
+          {
+            "type": 9,
+            "components": [
+              {
+                "type": 10,
+                "content": "🐙 **GitHub Repositories**\nOpen source TTML tools, Liquid-Lyrics, and dev snippets."
+              }
+            ],
+            "accessory": {
+              "type": 2,
+              "style": 5,
+              "label": "View GitHub",
+              "url": "https://github.com/bobjoerules"
+            }
+          },
+          {
+            "type": 14
+          },
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Twitch",
+                "url": "https://twitch.tv/bobjoerules"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Steam",
+                "url": "https://steamcommunity.com/id/Bobjoerules"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Letterboxd",
+                "url": "https://letterboxd.com/bobjoerules/"
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Instagram",
+                "url": "https://instagram.com/bobjoerules"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Threads",
+                "url": "https://www.threads.com/@bobjoerules"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "X / Twitter",
+                "url": "https://x.com/yobobjoerules"
+              }
+            ]
+          }
+        ]
+      }
+    }
+    </script>
+  <style>
+    #extraLinksToggle {
+      background: none;
+      border: none;
+      color: #666666;
+      cursor: pointer;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 10px;
+      margin-top: 6px;
+    }
 
-        .extra-links-wrapper {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.35s ease;
-        }
+    #extraLinksToggle svg {
+      width: 22px;
+      height: 14px;
+      stroke: #666666;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.35s ease;
+    }
 
-        .extra-links-wrapper.open {
-            grid-template-rows: 1fr;
-        }
+    #extraLinksToggle.open svg {
+      transform: rotate(180deg);
+    }
 
-        .extra-links-inner {
-            min-height: 0;
-            overflow: hidden;
-        }
+    .extra-links-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s ease;
+    }
 
-        .extra-links {
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            padding: 12px 0 12px;
-        }
+    .extra-links-wrapper.open {
+      grid-template-rows: 1fr;
+    }
 
-        .extra-links-wrapper.open .extra-links {
-            opacity: 1;
-        }
-    </style>
+    .extra-links-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .extra-links {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      padding: 12px 0 12px;
+    }
+
+    .extra-links-wrapper.open .extra-links {
+      opacity: 1;
+    }
+  </style>
 </head>
 
 <body class="links-page" style="overflow-x: hidden;">
-    <ul class="menubar">
-        <li><a class="active" href="/">Links</a></li>
-        <li><a href="/projects">Projects</a></li>
-        <li><a href="/photo-portfolio">Photos</a></li>
-        <!--<li><a href="/renders">3d Renders</a></li>-->
-        <li><a href="/films">Films</a></li>
-        <li><a href="/tools">Tools</a></li>
-    </ul>
-    <main class="links-hero" id="linksHero">
-        <div id="linksContent" style="width: 100%;">
-            <p class="title name" id="name">Miles Chase</p>
-            <div class="social-icons" style="position: relative;">
-                <a href="https://www.youtube.com/@bobjoerules"><img class="socials" src="/img/YouTube.png"
-                        alt="Youtube Icon" style="width:80px;height:80px;"></a>
-                <a href="https://www.youtube.com/@bobjoerulesplus"><img class="socials" src="/img/YouTube Plus.png"
-                        alt="Youtube plus Icon" style="width:80px;height:80px;"></a>
-                <a href="https://instagram.com/bobjoerules"><img class="socials" src="/img/Instagram.png"
-                        alt="Instagram Icon" style="width:80px;height:80px;"></a>
-                <a href="https://github.com/bobjoerules"><img class="socials" src="/img/GitHub.png" alt="GitHub Icon"
-                        style="width:80px;height:80px;"></a>
-                <a href="https://www.threads.com/@bobjoerules"><img class="socials" src="/img/Threads.png"
-                        alt="Threads Icon" style="width:80px;height:80px;"></a>
-                <a href="https://steamcommunity.com/id/Bobjoerules"><img class="socials" src="/img/Steam.png"
-                        alt="Steam Icon" style="width:80px;height:80px;"></a>
-                <a href="https://twitch.tv/bobjoerules"><img class="socials" src="/img/Twitch.png" alt="Twitch Icon"
-                        style="width:80px;height:80px;"></a>
-                <a href="https://letterboxd.com/bobjoerules/"><img class="socials" src="/img/Letterboxd.png"
-                        alt="Letterboxd Icon" style="width:80px;height:80px;"></a>
-            </div>
-            <div id="extraLinksWrapper" class="extra-links-wrapper">
-                <div class="extra-links-inner">
-                    <div id="extraLinks" class="social-icons extra-links" aria-hidden="true">
-                        <a href="https://x.com/yobobjoerules"><img class="socials" src="/img/Twitter.png" alt="Twitter Icon"
-                                style="width:80px;height:80px;"></a>
-                        <a href="https://www.tiktok.com/@bobjoerules"><img class="socials" src="/img/TikTok.png" alt="TikTok Icon"
-                                style="width:80px;height:80px;"></a>
-                        <a href="https://reddit.com/user/bobjoerules"><img class="socials" src="/img/Reddit.png" alt="Reddit Icon"
-                                style="width:80px;height:80px;"></a>
-                        <a href="https://www.facebook.com/yobobjoerules"><img class="socials" src="/img/Facebook.png"
-                                alt="Facebook Icon" style="width:80px;height:80px;"></a>
-                        <a href="https://bsky.app/profile/bobjoerules.bsky.social"><img class="socials" src="/img/Bluesky.png"
-                                alt="Bluesky Icon" style="width:80px;height:80px;"></a>
-                        <a href="https://paypal.me/bobjoerules"><img class="socials" src="/img/PayPal.png" alt="PayPal Icon"
-                                style="width:80px;height:80px;"></a>
-                    </div>
-                </div>
-            </div>
-            <div style="text-align: center;">
-                <button id="extraLinksToggle" type="button" aria-expanded="false" aria-controls="extraLinks"
-                    aria-label="Show more links">
-                    <svg viewBox="0 0 24 14" aria-hidden="true" focusable="false">
-                        <path d="M2 2 L12 12 L22 2"></path>
-                    </svg>
-                </button>
-            </div>
+  <ul class="menubar">
+    <li><a class="active" href="/">Links</a></li>
+    <li><a href="/projects">Projects</a></li>
+    <li><a href="/photo-portfolio">Photos</a></li>
+    <!--<li><a href="/renders">3d Renders</a></li>-->
+    <li><a href="/films">Films</a></li>
+    <li><a href="/tools">Tools</a></li>
+  </ul>
+  <main class="links-hero" id="linksHero">
+    <div id="linksContent" style="width: 100%;">
+      <p class="title name" id="name">Miles Chase</p>
+      <div class="social-icons" style="position: relative;">
+        <a href="https://www.youtube.com/@bobjoerules"><img class="socials" src="/img/YouTube.png" alt="Youtube Icon"
+            style="width:80px;height:80px;"></a>
+        <a href="https://www.youtube.com/@bobjoerulesplus"><img class="socials" src="/img/YouTube Plus.png"
+            alt="Youtube plus Icon" style="width:80px;height:80px;"></a>
+        <a href="https://instagram.com/bobjoerules"><img class="socials" src="/img/Instagram.png" alt="Instagram Icon"
+            style="width:80px;height:80px;"></a>
+        <a href="https://github.com/bobjoerules"><img class="socials" src="/img/GitHub.png" alt="GitHub Icon"
+            style="width:80px;height:80px;"></a>
+        <a href="https://www.threads.com/@bobjoerules"><img class="socials" src="/img/Threads.png" alt="Threads Icon"
+            style="width:80px;height:80px;"></a>
+        <a href="https://steamcommunity.com/id/Bobjoerules"><img class="socials" src="/img/Steam.png" alt="Steam Icon"
+            style="width:80px;height:80px;"></a>
+        <a href="https://twitch.tv/bobjoerules"><img class="socials" src="/img/Twitch.png" alt="Twitch Icon"
+            style="width:80px;height:80px;"></a>
+        <a href="https://letterboxd.com/bobjoerules/"><img class="socials" src="/img/Letterboxd.png"
+            alt="Letterboxd Icon" style="width:80px;height:80px;"></a>
+      </div>
+      <div id="extraLinksWrapper" class="extra-links-wrapper">
+        <div class="extra-links-inner">
+          <div id="extraLinks" class="social-icons extra-links" aria-hidden="true">
+            <a href="https://x.com/yobobjoerules"><img class="socials" src="/img/Twitter.png" alt="Twitter Icon"
+                style="width:80px;height:80px;"></a>
+            <a href="https://www.tiktok.com/@bobjoerules"><img class="socials" src="/img/TikTok.png" alt="TikTok Icon"
+                style="width:80px;height:80px;"></a>
+            <a href="https://reddit.com/user/bobjoerules"><img class="socials" src="/img/Reddit.png" alt="Reddit Icon"
+                style="width:80px;height:80px;"></a>
+            <a href="https://www.facebook.com/yobobjoerules"><img class="socials" src="/img/Facebook.png"
+                alt="Facebook Icon" style="width:80px;height:80px;"></a>
+            <a href="https://bsky.app/profile/bobjoerules.bsky.social"><img class="socials" src="/img/Bluesky.png"
+                alt="Bluesky Icon" style="width:80px;height:80px;"></a>
+            <a href="https://paypal.me/bobjoerules"><img class="socials" src="/img/PayPal.png" alt="PayPal Icon"
+                style="width:80px;height:80px;"></a>
+          </div>
         </div>
-    </main>
-    <!--<footer><p style="text-align: center;">Contact At: <a href="mailto:email@bobjoerules.com" style="text-transform:none;">email@bobjoerules.com</a></p></footer>-->
-    <script>
-        const extraLinksToggle = document.getElementById("extraLinksToggle");
-        const extraLinksWrapper = document.getElementById("extraLinksWrapper");
-        const extraLinks = document.getElementById("extraLinks");
-        const linksHero = document.getElementById("linksHero");
-        const linksContent = document.getElementById("linksContent");
-        const menubar = document.querySelector(".menubar");
+      </div>
+      <div style="text-align: center;">
+        <button id="extraLinksToggle" type="button" aria-expanded="false" aria-controls="extraLinks"
+          aria-label="Show more links">
+          <svg viewBox="0 0 24 14" aria-hidden="true" focusable="false">
+            <path d="M2 2 L12 12 L22 2"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+  <!--<footer><p style="text-align: center;">Contact At: <a href="mailto:email@bobjoerules.com" style="text-transform:none;">email@bobjoerules.com</a></p></footer>-->
+  <script>
+    const extraLinksToggle = document.getElementById("extraLinksToggle");
+    const extraLinksWrapper = document.getElementById("extraLinksWrapper");
+    const extraLinks = document.getElementById("extraLinks");
+    const linksHero = document.getElementById("linksHero");
+    const linksContent = document.getElementById("linksContent");
+    const menubar = document.querySelector(".menubar");
 
-        let collapsedHeight = 0;
+    let collapsedHeight = 0;
 
-        function updateHeroSpacing() {
-            if (!linksHero || !linksContent) return;
-            if (!extraLinksWrapper || !extraLinksWrapper.classList.contains("open")) {
-                collapsedHeight = linksContent.offsetHeight;
-            }
-            const menubarHeight = menubar ? menubar.offsetHeight : 0;
-            const availableHeight = window.innerHeight - menubarHeight;
-            const topPadding = Math.max(20, Math.round((availableHeight - collapsedHeight) / 2));
-            linksHero.style.paddingTop = `${topPadding}px`;
+    function updateHeroSpacing() {
+      if (!linksHero || !linksContent) return;
+      if (!extraLinksWrapper || !extraLinksWrapper.classList.contains("open")) {
+        collapsedHeight = linksContent.offsetHeight;
+      }
+      const menubarHeight = menubar ? menubar.offsetHeight : 0;
+      const availableHeight = window.innerHeight - menubarHeight;
+      const topPadding = Math.max(20, Math.round((availableHeight - collapsedHeight) / 2));
+      linksHero.style.paddingTop = `${topPadding}px`;
+    }
+
+    updateHeroSpacing();
+    window.addEventListener("resize", updateHeroSpacing);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateHeroSpacing);
+    }
+
+    if (extraLinksToggle && extraLinksWrapper) {
+      extraLinksToggle.addEventListener("click", function () {
+        const isOpen = extraLinksWrapper.classList.toggle("open");
+        extraLinksToggle.classList.toggle("open", isOpen);
+        extraLinksToggle.setAttribute("aria-expanded", String(isOpen));
+        if (extraLinks) {
+          extraLinks.setAttribute("aria-hidden", String(!isOpen));
         }
-
-        updateHeroSpacing();
-        window.addEventListener("resize", updateHeroSpacing);
-        if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(updateHeroSpacing);
-        }
-
-        if (extraLinksToggle && extraLinksWrapper) {
-            extraLinksToggle.addEventListener("click", function () {
-                const isOpen = extraLinksWrapper.classList.toggle("open");
-                extraLinksToggle.classList.toggle("open", isOpen);
-                extraLinksToggle.setAttribute("aria-expanded", String(isOpen));
-                if (extraLinks) {
-                    extraLinks.setAttribute("aria-hidden", String(!isOpen));
-                }
-                extraLinksToggle.setAttribute("aria-label", isOpen ? "Hide extra links" : "Show more links");
-            });
-        }
-    </script>
-    <script src="main.js"></script>
+        extraLinksToggle.setAttribute("aria-label", isOpen ? "Hide extra links" : "Show more links");
+      });
+    }
+  </script>
+  <script src="main.js"></script>
 </body>
 
 </html>
