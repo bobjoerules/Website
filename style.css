@@ -18,15 +18,15 @@
   border: none;
   width: 60px;
   height: 60px;
-  transition: transform .1s ease-in-out;
-  transform-origin: center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center bottom;
+  will-change: transform;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .socials:hover {
-        filter: blur(1px) grayscale(50%);
-        transform: scale(1.25);
-    }
+@media (prefers-reduced-motion: reduce) {
+  .socials {
+    transition: none;
+  }
 }
 
 p {
@@ -64,15 +64,34 @@ button {
     }
 }
 
+html {
+    background: #111111;
+}
+
 html, body{
     color: #666666;
     font-family: Rubik, Verdana, Geneva, Tahoma, sans-serif;
-    background: #111111;
     margin: 0;
     padding: 0;
     height: 100%;
     width: 100%;
     scrollbar-gutter: stable;
+}
+
+body {
+    background: transparent;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
 }
 
 ::-moz-selection {
@@ -87,32 +106,90 @@ html, body{
 
 .title{
     font-size: 100px;
+    position: relative;
+    z-index: 1;
+}
+
+.title-letter {
+    display: inline-block;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .title-letter {
+        transition: none;
+    }
 }
 
 .menubar {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: nowrap;
     list-style-type: none;
-    padding: 10px 0;
-    margin: 0;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    padding: 5px;
+    margin: 18px auto 14px;
+    box-sizing: border-box;
     position: relative;
     z-index: 1000;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(24, 24, 28, 0.55);
+    backdrop-filter: blur(3px) saturate(130%);
+    -webkit-backdrop-filter: blur(3px) saturate(130%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
 }
 
 .menubar li {
     display: block;
+    position: relative;
 }
 
 .menubar a {
-    font-size: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
     display: block;
     position: relative;
-    padding: 15px 12px;
-    margin: 0 5px;
+    box-sizing: border-box;
+    padding: 9px 18px;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
-} 
+    transition: color 0.18s ease, background 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .menubar a:hover {
+        color: #ffffff;
+        text-decoration: none;
+    }
+}
+
+.menubar a.active {
+    color: #ffffff;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .menubar {
+        background: rgba(28, 28, 30, 0.96);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
 
 
 
@@ -132,6 +209,8 @@ body.links-page {
     width: 100%;
     padding: 0 0 20px;
     box-sizing: border-box;
+    position: relative;
+    z-index: 1;
 }
 
 .name {
@@ -170,6 +249,26 @@ ul{
   width: 100%;
 }
 
+.spicy-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.spicy-snow.visible {
+  opacity: 1;
+}
+
+.spicy-snow > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 @media (max-width: 720px) {
     .title{
     font-size: 50px;
@@ -177,7 +276,13 @@ ul{
     p {
     font-size: 20px;
     }
+    .menubar {
+        gap: 2px;
+        padding: 5px;
+        margin: 12px auto 12px;
+    }
     .menubar a {
-        font-size: 10px;
-    } 
+        font-size: 11px;
+        padding: 8px 11px;
+    }
 }

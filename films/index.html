@@ -13,53 +13,127 @@
     <link rel="apple-touch-icon" href="/img/apple touch.png">
     <title>Miles Chase | Films</title>
     <style>
-        img {
-            display: inline-block;
-            width: 480px;
-            height: 270px;
+        .films-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 520px));
+            justify-content: center;
+            gap: 24px;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px 64px;
+            box-sizing: border-box;
         }
 
         .film {
-            border-color: #222222;
-            border-style: solid;
-            border-radius: 20px;
-            cursor: pointer;
-            min-width: 400px;
-            background: rgba(0, 0, 0, 0.1);
-        }
-
-        .film:hover {
-            border-color: #333333;
-        }
-
-        iframe.responsive-video {
-            width: 480px;
-            height: 270px;
-        }
-
-        .container {
+            position: relative;
+            z-index: 1;
             display: flex;
-            justify-content: center;
-            align-items: center;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: 20px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(24, 24, 28, 0.52);
+            backdrop-filter: blur(3px) saturate(130%);
+            -webkit-backdrop-filter: blur(3px) saturate(130%);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .film:hover {
+                transform: translateY(-2px);
+                border-color: rgba(255, 255, 255, 0.18);
+                background: rgba(30, 30, 36, 0.62);
+            }
+        }
+
+        .film:active {
+            transform: translateY(-1px) scale(0.99);
+        }
+
+        .film-media {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .film-media iframe,
+        .film-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            object-fit: cover;
+        }
+
+        .film-title {
+            margin: 0 0 14px;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .film-meta {
+            margin: auto 0 0;
+            padding: 14px 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .meta-label {
+            color: rgba(255, 255, 255, 0.48);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .meta-value {
+            color: rgba(255, 255, 255, 0.86);
+            font-weight: 500;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
         }
 
         @media (max-width: 720px) {
+            .films-grid {
+                grid-template-columns: 1fr;
+                padding: 0 16px 48px;
+                gap: 16px;
+            }
+
             .film {
-                width: 90vw;
-                min-width: 200px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            iframe.responsive-video {
-                width: 400px;
-                height: auto;
-                aspect-ratio: 16/9;
+                padding: 16px;
+                border-radius: 20px;
             }
 
-            img {
-                width: 400px;
-                height: auto;
+            .film-media {
+                border-radius: 12px;
+                margin-bottom: 14px;
+            }
+
+            .film-title {
+                font-size: 1.1rem;
+            }
+
+            .film-meta {
+                font-size: 0.88rem;
             }
         }
     </style>
@@ -75,40 +149,32 @@
         <li><a href="/tools">Tools</a></li>
     </ul>
     <p class="title" id="name" style="text-align: center; margin-bottom: 35px;">Film Projects</p>
-    <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+    <div class="films-grid">
         <div class="film" onclick="window.open('https:\/\/youtu.be/GLZ-4MDglkE', '_blank'); return false;">
-            <div class="container">
-                <iframe class="responsive-video" style="padding: 10px;" width="480" height="270"
-                    src="https://www.youtube.com/embed/GLZ-4MDglkE" title="Love Without Attachment | Short Romance Film"
-                    frameborder="0"
+            <div class="film-media">
+                <iframe src="https://www.youtube.com/embed/GLZ-4MDglkE"
+                    title="Love Without Attachment | Short Romance Film"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            <p style="padding: 10px; line-height: 1.6; margin: 0px;"><span
-                    style="text-decoration: underline; font-weight: bold;">Title:</span> "Love Without Attachment"</p>
-            <p style="padding: 10px; line-height: 1.6; margin: 0px;"><span
-                    style="text-decoration: underline; font-weight: bold;">Director:</span> Melton</p>
-            <p style="padding: 10px; line-height: 1.6; margin: 0px;"><span
-                    style="text-decoration: underline; font-weight: bold;">Cast/Crew:</span> William, Ella, Parker,
-                Dexter, Gio, Zach, & Dean</p>
-            <p style="padding: 10px; line-height: 1.6; margin: 0px;"><span
-                    style="text-decoration: underline; font-weight: bold;">My Roles:</span> Boom Operator, Sound Mixer
-            </p>
-            <p style="padding: 10px; line-height: 1.6; margin: 0px;"><span
-                    style="text-decoration: underline; font-weight: bold;">Release Date:</span> 8/1/2025</p>
+            <h2 class="film-title">Love Without Attachment</h2>
+            <div class="film-meta">
+                <div class="meta-row"><span class="meta-label">Director</span><span class="meta-value">Melton</span></div>
+                <div class="meta-row"><span class="meta-label">Cast/Crew</span><span class="meta-value">William, Ella, Parker, Dexter, Gio, Zach, &amp; Dean</span></div>
+                <div class="meta-row"><span class="meta-label">My Roles</span><span class="meta-value">Boom Operator, Sound Mixer</span></div>
+                <div class="meta-row"><span class="meta-label">Release Date</span><span class="meta-value">8/1/2025</span></div>
+            </div>
         </div>
         <div class="film" onclick="window.open('https:\/\/youtu.be/Pl9NHZH-w7s', '_blank'); return false;">
-            <div class="container">
-                <img style="padding: 10px;" src="Such An Awful Day.webp">
+            <div class="film-media">
+                <img src="/films/Such An Awful Day.webp" alt="Such An Awful Day thumbnail">
             </div>
-            <p style="padding: 10px; line-height: 1.6; margin: 0px;"><span
-                    style="text-decoration: underline; font-weight: bold;">Title:</span> "Such An Awful Day"</p>
-            <p style="padding: 10px; line-height: 1.6; margin: 0px;"><span
-                    style="text-decoration: underline; font-weight: bold;">Director:</span> Miles</p>
-            <p style="padding: 10px; line-height: 1.6; margin: 0px;"><span
-                    style="text-decoration: underline; font-weight: bold;">Cast:</span> Jack</p>
-            <p style="padding: 10px; line-height: 1.6; margin: 0px;"><span
-                    style="text-decoration: underline; font-weight: bold;">Release Date:</span> 3/2/2025</p>
+            <h2 class="film-title">Such An Awful Day</h2>
+            <div class="film-meta">
+                <div class="meta-row"><span class="meta-label">Director</span><span class="meta-value">Miles</span></div>
+                <div class="meta-row"><span class="meta-label">Cast</span><span class="meta-value">Jack</span></div>
+                <div class="meta-row"><span class="meta-label">Release Date</span><span class="meta-value">3/2/2025</span></div>
+            </div>
         </div>
     </div>
     <div id="overlay"

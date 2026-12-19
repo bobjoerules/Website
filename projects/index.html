@@ -13,38 +13,174 @@
     <link rel="apple-touch-icon" href="/img/apple touch.png">
     <title>Miles Chase | Projects</title>
     <style>
-        img {
-            display: inline-block;
-            width: 25vw;
-            height: auto;
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px 64px;
+            box-sizing: border-box;
         }
 
         .project {
-            width: 25vw;
-            border-color: #222222;
-            border-style: solid;
-            border-radius: 20px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: 24px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(24, 24, 28, 0.52);
+            backdrop-filter: blur(3px) saturate(130%);
+            -webkit-backdrop-filter: blur(3px) saturate(130%);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
             cursor: pointer;
-            min-width: 400px;
-            background: rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
-        .project:hover {
-            border-color: #333333;
+        @media (hover: hover) and (pointer: fine) {
+            .project:hover {
+                transform: translateY(-2px);
+                border-color: rgba(255, 255, 255, 0.18);
+                background: rgba(30, 30, 36, 0.62);
+            }
         }
 
-        .project p:first-of-type {
-            margin-top: 0;
+        .project:active {
+            transform: translateY(-1px) scale(0.99);
+        }
+
+        .project-media {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 68px;
+            margin-bottom: 18px;
+        }
+
+        .project img {
+            display: block;
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .project-title {
+            color: #f5f5f7;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .project-desc {
+            margin: 0 0 22px;
+            padding: 0;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.95rem;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .project-meta {
+            margin: auto 0 0;
+            padding: 16px 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .meta-label {
+            color: rgba(255, 255, 255, 0.48);
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+
+        .meta-value {
+            color: rgba(255, 255, 255, 0.88);
+            font-weight: 500;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .status-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            flex-shrink: 0;
+        }
+
+        .status-wip {
+            color: #facc15;
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.28);
+        }
+
+        .status-discontinued {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.28);
         }
 
         @media (max-width: 720px) {
-            .project {
-                width: 90vw;
-                min-width: 200px;
+            .projects-grid {
+                grid-template-columns: 1fr;
+                padding: 0 16px 48px;
+                gap: 16px;
             }
 
-            img {
-                width: 300px;
+            .project {
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .project-media {
+                min-height: 56px;
+            }
+
+            .project img {
+                width: 56px;
+                height: 56px;
+                border-radius: 13px;
+            }
+
+            .project-title {
+                font-size: 1.25rem;
+            }
+
+            .project-desc {
+                font-size: 0.95rem;
+            }
+
+            .project-meta {
+                font-size: 0.9rem;
             }
         }
     </style>
@@ -60,17 +196,92 @@
         <li><a href="/tools">Tools</a></li>
     </ul>
     <p class="title" id="name" style="text-align: center; margin-bottom: 35px;">Projects</p>
-    <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+    <div class="projects-grid">
+        <div class="project" onclick="window.open('https:\/\/whoisit.bobjoerules.com/', '_blank'); return false;">
+            <div class="project-media">
+                <img src="/projects/images/Who Is It.png" alt="Who is it? logo">
+                <img src="/projects/images/Who Is It Text.png" alt="Who is it?" style="width: auto; height: 32px; max-width: calc(100% - 82px); object-fit: contain; border-radius: 0;">
+            </div>
+            <p class="project-desc">A multiplayer guessing game with official and custom boards. Pick a secret
+                character, ask yes-or-no questions, flip off suspects, and guess who your opponent has before they guess
+                yours.</p>
+            <p class="project-meta">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Dec 17,
+                        2026</span></span>
+            </p>
+        </div>
+        <div class="project" onclick="window.open('https:\/\/ttml.bobjoerules.com/liquid', '_blank'); return false;">
+            <div class="project-media">
+                <img src="/projects/images/Liquid Player.png" alt="Liquid Player logo">
+                <span class="project-title">Liquid Player</span>
+            </div>
+            <p class="project-desc">"Liquid Player" is an iOS app that I am working on that lets users experience
+                word-by-word lyrics with
+                Spotify using the Spicy Lyrics API. I created it because Spotify atm doesn't support word-by-word lyrics
+                and the offical spicy lyrics mobile app is only available on android.</p>
+            <p class="project-meta" data-title="Liquid-Player">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Sep 23,
+                        2026</span></span>
+            </p>
+        </div>
+        <div class="project" onclick="window.open('https:\/\/ttml.bobjoerules.com/', '_blank'); return false;">
+            <div class="project-media">
+                <img src="/projects/images/TTML Editor.svg" alt="TTML Editor logo">
+                <span class="project-title">TTML Editor</span>
+            </div>
+            <p class="project-desc">"TTML Editor" is a web-based tool for creating and editing TTML (Timed Text Markup
+                Language) files, used for synchronizing lyrics with music. I initially created it during a ti</p>
+            <p class="project-meta" data-title="TTML-Editor">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Aug 25,
+                        2026</span></span>
+            </p>
+        </div>
+        <div class="project"
+            onclick="window.open('https:\/\/fortnitecollabs.bobjoerules.com/', '_blank'); return false;">
+            <div class="project-media">
+                <img src="/projects/images/Fortnite Collabs.png" alt="Fortnite Collab Tracker logo">
+                <span class="project-title">Fortnite Collab Tracker</span>
+            </div>
+            <p class="project-desc">Tracks Fortnite collaborations including skins, sidekicks, and shop items.</p>
+            <p class="project-meta">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+            </p>
+        </div>
+        <div class="project"
+            onclick="window.open('https:\/\/chromewebstore.google.com/detail/github-repo-creation-date/pdhoihimginoiikkbbmbdpfclbbmpiae', '_blank'); return false;">
+            <div class="project-media">
+                <img src="/projects/images/icon-github-date.png" alt="GitHub Repo Creation Date logo">
+                <span class="project-title">GitHub Repo Creation Date</span>
+            </div>
+            <p class="project-desc">A browser extension that displays the creation date of any GitHub repository in the
+                sidebar.</p>
+            <p class="project-meta" data-title="github-creation-date">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Mar 9,
+                        2026</span></span>
+            </p>
+        </div>
         <div class="project" onclick="window.open('https:\/\/osurooms.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 0 10px;" src="images/osurooms.png">
-            <p style="padding: 10px; line-height: 1.6;">"OSU Rooms" is a project I created for the 2025-2026 Winter Term
+            <div class="project-media">
+                <img src="/projects/images/icon-osurooms.png" alt="OSU Rooms logo">
+                <span class="project-title">OSU Rooms</span>
+            </div>
+            <p class="project-desc">"OSU Rooms" is a project I created for the 2025-2026 Winter Term
                 Term-Long GDGC Hackathon. It is an app that lets users see classrooms/labs/lecture halls they may have
                 used at OSU and rank their overall experience with them.</p>
-            <p style="padding: 10px; line-height: 1.6; margin-top: auto;" data-title="osu-rooms"><span
-                    style="text-decoration: underline; font-weight: bold;">Status:</span> <span
-                    style="color:rgb(78, 78, 0);">Work In Progress</span><br><span
-                    style="text-decoration: underline; font-weight: bold;">Date Started:</span> Jan 5, 2026<br><span
-                    style="text-decoration: underline; font-weight: bold;">Total Commits:</span><span> Around 115</span>
+            <p class="project-meta" data-title="osu-rooms">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Jan 5,
+                        2026</span></span>
             </p>
         </div>
         <!-- <div class="project" onclick="window.open('https:\/\/osufood.bobjoerules.com', '_blank'); return false;">
@@ -79,108 +290,132 @@
             <p style="padding: 10px; line-height: 1.6; margin-top: auto;" data-title="OSU-Food"><span style="text-decoration: underline; font-weight: bold;">Status:</span> <span style="color:rgb(78, 78, 0);">Work In Progress</span><br><span style="text-decoration: underline; font-weight: bold;">Date Started:</span> Sep 21, 2025<br><span style="text-decoration: underline; font-weight: bold;">Total Commits:</span><span> Around 44</span></p>
         </div> -->
         <div class="project" onclick="window.open('https:\/\/cookieclicker.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 0 10px;" src="images/Cookie Clicker.png">
-            <p style="padding: 10px; line-height: 1.6;">"Cookie Clicker" is a project I when trying out the capabilities
+            <div class="project-media">
+                <img src="/projects/images/icon-cookie.png" alt="Cookie Clicker logo">
+                <span class="project-title">Cookie Clicker</span>
+            </div>
+            <p class="project-desc">"Cookie Clicker" is a project I when trying out the capabilities
                 of Google's Antigravity. it is basically a modern recreation of the classic cookie clicker browser
                 tycoon game but it also has many (20+) themes that the player can pick from. Antigravity (with Gemini)
                 worked really well writing the code in which I told it to but had lots of trouble with complex asks and
                 sometimes would replace already written code breaking the site which I would have to fix myself or ask
                 it 10 times until it would produce something correctly.</p>
-            <p style="padding: 10px; line-height: 1.6; margin-top: auto;" data-title="Cookie-Clicker"><span
-                    style="text-decoration: underline; font-weight: bold;">Status:</span> <span
-                    style="color:rgb(78, 78, 0);">Work In Progress</span><br><span
-                    style="text-decoration: underline; font-weight: bold;">Date Started:</span> Nov 24, 2025<br><span
-                    style="text-decoration: underline; font-weight: bold;">Total Commits:</span><span> Around 37</span>
+            <p class="project-meta" data-title="Cookie-Clicker">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Nov 24,
+                        2025</span></span>
             </p>
         </div>
         <div class="project"
-            onclick="window.open('https:\/\/github.com/bobjoerules/Delete-Photos', '_blank'); return false;">
-            <img style="padding: 0 10px;" src="images/Swipe Delete.png">
-            <p style="padding: 10px; line-height: 1.6;">"Delete Photos" or "Swipe Delete" is the first IOS app I've
+            onclick="window.open('https:\/\/swipedelete.bobjoerules.com/', '_blank'); return false;">
+            <div class="project-media">
+                <img src="/projects/images/icon-swipe.png" alt="Swipe Delete logo">
+                <span class="project-title">Swipe Delete</span>
+            </div>
+            <p class="project-desc">"Delete Photos" or "Swipe Delete" is the first IOS app I've
                 made. I saw many ads for apps that would let you pick which photos to delete and keep from your camera
                 roll. I wanted to use one but I knew most of them would be filled with ads or be paid so I decided I
                 would make an open source one without any of those issues.</p>
-            <p style="padding: 10px; line-height: 1.6; margin-top: auto;" data-title="Delete-Photos"><span
-                    style="text-decoration: underline; font-weight: bold;">Status:</span> <span
-                    style="color:rgb(78, 78, 0);">Work In Progress</span><br><span
-                    style="text-decoration: underline; font-weight: bold;">Date Started:</span> Oct 26, 2025<br><span
-                    style="text-decoration: underline; font-weight: bold;">Total Commits:</span><span> Around 14</span>
+            <p class="project-meta" data-title="Delete-Photos">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Oct 26,
+                        2025</span></span>
             </p>
         </div>
         <div class="project" onclick="window.open('https:\/\/darkmodesites.com', '_blank'); return false;">
-            <img style="padding: 0 10px;" src="images/DarkMode Sites.png">
-            <p style="padding: 10px; line-height: 1.6;">"DarkMode Sites" is my first website and big project I have
+            <div class="project-media">
+                <img src="/projects/images/icon-darkmode.svg" alt="DarkMode Sites logo">
+                <span class="project-title">DarkMode Sites</span>
+            </div>
+            <p class="project-desc">"DarkMode Sites" is my first website and big project I have
                 worked on. I started it back in August of 2021 and have since updated it periodically. It's basically a
                 cool and visual list of applications, websites, and extensions that have DarkMode. I first created it
                 because I had gone to darkmodelist.com and found that it had a pay wall for additions and it made me
                 angry. It originally was called "DarkMode sheets" but I rebranded it when I wanted to make a custom
                 domain and found that darkmodesheets.com was taken.</p>
-            <p style="padding: 10px; line-height: 1.6; margin-top: auto;" data-title="DarkMode-sheet"><span
-                    style="text-decoration: underline; font-weight: bold;">Status:</span> <span
-                    style="color:rgb(78, 78, 0);">Work In Progress</span><br><span
-                    style="text-decoration: underline; font-weight: bold;">Date Started:</span> Aug 3, 2021<br><span
-                    style="text-decoration: underline; font-weight: bold;">Total Commits:</span><span> Around 607</span>
+            <p class="project-meta" data-title="DarkMode-sheet">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Aug 3,
+                        2021</span></span>
             </p>
         </div>
         <div class="project" onclick="window.open('https:\/\/appicons.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 0 10px;" src="images/MacOS.png">
-            <p style="padding: 10px; line-height: 1.6;">A site where you can download the "MacOS Tahoe App Icons" I made
+            <div class="project-media">
+                <img src="/projects/images/icon-appicons.png" alt="macOS Tahoe App Icons logo">
+                <span class="project-title">macOS Tahoe App Icons</span>
+            </div>
+            <p class="project-desc">A site where you can download the "MacOS Tahoe App Icons" I made
                 for apps & websites that haven't updated them yet.</p>
-            <p style="padding: 10px; line-height: 1.6; margin-top: auto;" data-title="apple-icons"><span
-                    style="text-decoration: underline; font-weight: bold;">Status:</span> <span
-                    style="color:rgb(78, 78, 0);">Work In Progress</span><br><span
-                    style="text-decoration: underline; font-weight: bold;">Date Started:</span> Sep 17, 2025<br><span
-                    style="text-decoration: underline; font-weight: bold;">Total Commits:</span><span> Around 5</span>
+            <p class="project-meta" data-title="apple-icons">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Sep 17,
+                        2025</span></span>
             </p>
         </div>
         <div class="project"
             onclick="window.open('https:\/\/amazonbrandblock.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 0 10px;" src="images/Hide Amazon Brands.png">
-            <p style="padding: 10px; line-height: 1.6;">Frustrated about how amazon puts their own branded products at
+            <div class="project-media">
+                <img src="/projects/images/icon-amazon.png" alt="Hide Amazon Brands logo">
+                <span class="project-title">Hide Amazon Brands</span>
+            </div>
+            <p class="project-desc">Frustrated about how amazon puts their own branded products at
                 the top of the search results, I decided to create a browser extension that would let the user hide
                 certain brands from appearing when searching on amazon. This extension is fully supported on chrome and
                 firefox.</p>
-            <p style="padding: 10px; line-height: 1.6; margin-top: auto;" data-title="Hide-Amazon-Brands"><span
-                    style="text-decoration: underline; font-weight: bold;">Status:</span> <span
-                    style="color:rgb(78, 78, 0);">Work In Progress</span><br><span
-                    style="text-decoration: underline; font-weight: bold;">Date Started:</span> Sep 6, 2025<br><span
-                    style="text-decoration: underline; font-weight: bold;">Total Commits:</span><span> Around 5</span>
+            <p class="project-meta" data-title="Hide-Amazon-Brands">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Sep 6,
+                        2025</span></span>
             </p>
         </div>
         <div class="project" onclick="window.open('https:\/\/dailytracker.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 0 10px;" src="images/Daily Tracker.png">
-            <p style="padding: 10px; line-height: 1.6;">This is the newest project I've been working on. I found that I
+            <div class="project-media">
+                <img src="/projects/images/icon-dailytracker.png" alt="Daily Tracker logo">
+                <span class="project-title">Daily Tracker</span>
+            </div>
+            <p class="project-desc">This is the newest project I've been working on. I found that I
                 wanted to track how many times I did something daily. So I created this, a very customizable daily
                 tracker where all of the data is stored locally on the browser and each value's data resets daily.</p>
-            <p style="padding: 10px; line-height: 1.6; margin-top: auto;" data-title="Daily-Tracker"><span
-                    style="text-decoration: underline; font-weight: bold;">Status:</span> <span
-                    style="color:rgb(78, 78, 0);">Work In Progress</span><br><span
-                    style="text-decoration: underline; font-weight: bold;">Date Started:</span> Aug 10, 2025<br><span
-                    style="text-decoration: underline; font-weight: bold;">Total Commits:</span><span> Around 24</span>
+            <p class="project-meta" data-title="Daily-Tracker">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Aug 10,
+                        2025</span></span>
             </p>
         </div>
         <div class="project" onclick="window.open('https:\/\/emoji.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 0 10px;" src="images/Emoji Site.png">
-            <p style="padding: 10px; line-height: 1.6;">Just something cool I decided to make. It's basically a website
+            <div class="project-media">
+                <img src="/projects/images/icon-emoji.png" alt="Emoji Site logo">
+                <span class="project-title">Emoji Site</span>
+            </div>
+            <p class="project-desc">Just something cool I decided to make. It's basically a website
                 where you can make custom emojis.</p>
-            <p style="padding: 10px; line-height: 1.6; margin-top: auto;" data-title="Emojisite"><span
-                    style="text-decoration: underline; font-weight: bold;">Status:</span> <span
-                    style="color:rgb(78, 78, 0);">Work In Progress</span><br><span
-                    style="text-decoration: underline; font-weight: bold;">Date Started:</span> Sep 22, 2021<br><span
-                    style="text-decoration: underline; font-weight: bold;">Total Commits:</span><span> Around 58</span>
+            <p class="project-meta" data-title="Emojisite">
+                <span class="meta-row"><span class="meta-label">Status:</span><span class="status-badge status-wip">Work
+                        In Progress</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">Sep 22,
+                        2021</span></span>
             </p>
         </div>
         <div class="project" onclick="window.open('https:\/\/dababy.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 0 10px;" src="images/DaBaby.png">
-            <p style="padding: 10px; line-height: 1.6;">This was really my very first thing I have ever coded other then
+            <div class="project-media">
+                <img src="/projects/images/icon-dababy.png" alt="DaBaby Bot logo">
+                <span class="project-title">DaBaby Bot</span>
+            </div>
+            <p class="project-desc">This was really my very first thing I have ever coded other then
                 things on scratch. At the height of the DaBaby meme in 2021, I was fascinated by Discord bots and
                 discord.js so I decided to create a discord bot about DaBaby. As I wasn't 18 yet, It never blew up
                 because by the time I was able to verify it, the meme was dead.</p>
-            <p style="padding: 10px; line-height: 1.6; margin-top: auto;" data-title="DaBaby-Bot"><span
-                    style="text-decoration: underline; font-weight: bold;">Status:</span> <span
-                    style="color:rgb(78, 0, 0);">Discontinued</span><br><span
-                    style="text-decoration: underline; font-weight: bold;">Date Started:</span> May 3, 2021<br><span
-                    style="text-decoration: underline; font-weight: bold;">Total Commits:</span><span> Around 60</span>
+            <p class="project-meta" data-title="DaBaby-Bot">
+                <span class="meta-row"><span class="meta-label">Status:</span><span
+                        class="status-badge status-discontinued">Discontinued</span></span>
+                <span class="meta-row"><span class="meta-label">Date Started:</span><span class="meta-value">May 3,
+                        2021</span></span>
             </p>
         </div>
     </div>
@@ -189,7 +424,6 @@
         onclick="closeOverlay()">
         <img id="overlayImg" style="max-width:90vw; max-height:90vh;">
     </div>
-    <script src="script.js"></script>
     <script src="/main.js"></script>
 </body>
 

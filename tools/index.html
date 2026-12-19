@@ -13,34 +13,76 @@
     <link rel="apple-touch-icon" href="/img/apple touch.png">
     <title>Miles Chase | Simple Tools</title>
     <style>
-        img {
-            display: inline-block;
-            width: 20vw;
-            height: auto;
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px 64px;
+            box-sizing: border-box;
         }
 
         .project {
-            width: 22vw;
-            border-color: #222222;
-            border-style: solid;
-            border-radius: 20px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            min-height: 180px;
+            padding: 28px 24px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(24, 24, 28, 0.52);
+            backdrop-filter: blur(3px) saturate(130%);
+            -webkit-backdrop-filter: blur(3px) saturate(130%);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
             cursor: pointer;
-            min-width: 300px;
-            background: rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
-        .project:hover {
-            border-color: #333333;
+        .project img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 120px;
+            object-fit: contain;
+            transition: transform 0.2s ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .project:hover {
+                transform: translateY(-2px);
+                border-color: rgba(255, 255, 255, 0.18);
+                background: rgba(30, 30, 36, 0.62);
+            }
+
+            .project:hover img {
+                transform: scale(1.03);
+            }
+        }
+
+        .project:active {
+            transform: translateY(-1px) scale(0.99);
         }
 
         @media (max-width: 720px) {
-            .project {
-                width: 90vw;
-                min-width: 200px;
+            .tools-grid {
+                grid-template-columns: 1fr;
+                padding: 0 16px 48px;
+                gap: 16px;
             }
 
-            img {
-                width: 300px;
+            .project {
+                min-height: 150px;
+                padding: 24px 20px;
+                border-radius: 20px;
+            }
+
+            .project img {
+                max-height: 100px;
             }
         }
     </style>
@@ -56,25 +98,25 @@
         <li><a class="active" href="/tools">Tools</a></li>
     </ul>
     <p class="title" id="name" style="text-align: center; margin-bottom: 35px;">Utility Tools</p>
-    <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+    <div class="tools-grid">
         <div class="project" onclick="window.open('https:\/\/wheelspinner.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 10px;" src="img/Spin Wheel.png">
+            <img src="/tools/img/Spin Wheel.png" alt="Spin Wheel">
         </div>
         <div class="project" onclick="window.open('https:\/\/flashcards.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 10px;" src="img/Flashcards.png">
+            <img src="/tools/img/Flashcards.png" alt="Flashcards">
         </div>
         <div class="project"
             onclick="window.open('https:\/\/numbergenerator.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 10px;" src="img/Number Generator.png">
+            <img src="/tools/img/Number Generator.png" alt="Number Generator">
         </div>
         <div class="project" onclick="window.open('https:\/\/enchant.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 10px;" src="img/Enchant.png">
+            <img src="/tools/img/Enchant.png" alt="Enchant">
         </div>
         <div class="project" onclick="window.open('https:\/\/mcchecklist.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 10px;" src="img/MC Checklist.png">
+            <img src="/tools/img/MC Checklist.png" alt="MC Checklist">
         </div>
         <div class="project" onclick="window.open('https:\/\/modtracker.bobjoerules.com', '_blank'); return false;">
-            <img style="padding: 10px;" src="img/ModTracker.png">
+            <img src="/tools/img/ModTracker.png" alt="ModTracker">
         </div>
     </div>
     <div id="overlay"
