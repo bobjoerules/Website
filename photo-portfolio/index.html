@@ -32,6 +32,24 @@
       position: relative;
       display: inline-block;
       height: 250px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .img-wrapper:hover {
+        transform: scale(1.04);
+        z-index: 2;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .img-wrapper {
+        transition: none;
+      }
+      .img-wrapper:hover {
+        transform: none;
+      }
     }
 
     @media (max-width: 600px) {
