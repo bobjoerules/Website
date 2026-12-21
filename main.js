@@ -94,6 +94,8 @@ document.addEventListener("DOMContentLoaded", function() {
 // Falling snow from Spikerko/spicy-lyrics (WinterSnow.ts) — December only
 function initWinterSnow() {
     if (new Date().getMonth() !== 11) return; // 11 = December
+    const isMobile = window.matchMedia && window.matchMedia("(max-width: 720px)").matches;
+    if (isMobile) return;
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion && reducedMotion.matches) return;
     if (document.querySelector(".spicy-snow")) return;

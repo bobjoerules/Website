@@ -44,7 +44,7 @@
       stroke-width: 2.5;
       stroke-linecap: round;
       stroke-linejoin: round;
-      transition: transform 0.35s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #extraLinksToggle.open svg {
@@ -54,7 +54,7 @@
     .extra-links-wrapper {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.35s ease;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .extra-links-wrapper.open {
@@ -64,16 +64,27 @@
     .extra-links-inner {
       min-height: 0;
       overflow: hidden;
+      clip-path: ellipse(45% 0% at 50% 0%);
+      -webkit-clip-path: ellipse(45% 0% at 50% 0%);
+      transition: clip-path 0.46s cubic-bezier(0.22, 1, 0.36, 1), -webkit-clip-path 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .extra-links-wrapper.open .extra-links-inner {
+      clip-path: ellipse(120% 140% at 50% 0%);
+      -webkit-clip-path: ellipse(120% 140% at 50% 0%);
     }
 
     .extra-links {
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transform: scale(0.86) translateY(-10px);
+      transform-origin: center top;
+      transition: opacity 0.3s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       padding: 12px 0 12px;
     }
 
     .extra-links-wrapper.open .extra-links {
       opacity: 1;
+      transform: scale(1) translateY(0);
     }
   </style>
 </head>
@@ -91,38 +102,42 @@
     <div id="linksContent" style="width: 100%;">
       <p class="title name" id="name">Miles Chase</p>
       <div class="social-icons" style="position: relative;">
-        <a href="https://www.youtube.com/@bobjoerules"><img class="socials" src="/img/YouTube.png" alt="Youtube Icon"
-            style="width:80px;height:80px;"></a>
+        <a href="https://www.youtube.com/@bobjoerules"><img class="socials" src="/img/YouTube.png" alt="YouTube Icon"
+            style="width:64px;height:64px;"></a>
         <a href="https://www.youtube.com/@bobjoerulesplus"><img class="socials" src="/img/YouTube Plus.png"
-            alt="Youtube plus Icon" style="width:80px;height:80px;"></a>
+            alt="YouTube Plus Icon" style="width:64px;height:64px;"></a>
         <a href="https://instagram.com/bobjoerules"><img class="socials" src="/img/Instagram.png" alt="Instagram Icon"
-            style="width:80px;height:80px;"></a>
+            style="width:64px;height:64px;"></a>
         <a href="https://github.com/bobjoerules"><img class="socials" src="/img/GitHub.png" alt="GitHub Icon"
-            style="width:80px;height:80px;"></a>
-        <a href="https://www.threads.com/@bobjoerules"><img class="socials" src="/img/Threads.png" alt="Threads Icon"
-            style="width:80px;height:80px;"></a>
-        <a href="https://steamcommunity.com/id/Bobjoerules"><img class="socials" src="/img/Steam.png" alt="Steam Icon"
-            style="width:80px;height:80px;"></a>
+            style="width:64px;height:64px;"></a>
+        <a href="https://spicylyrics.org/bobjoerules"><img class="socials" src="/img/Spicy Lyrics.png"
+            alt="Spicy Lyrics Icon" style="width:64px;height:64px;"></a>
         <a href="https://twitch.tv/bobjoerules"><img class="socials" src="/img/Twitch.png" alt="Twitch Icon"
-            style="width:80px;height:80px;"></a>
+            style="width:64px;height:64px;"></a>
         <a href="https://letterboxd.com/bobjoerules/"><img class="socials" src="/img/Letterboxd.png"
-            alt="Letterboxd Icon" style="width:80px;height:80px;"></a>
+            alt="Letterboxd Icon" style="width:64px;height:64px;"></a>
+        <a href="https://podiu.ms/bobjoerules"><img class="socials" src="/img/Podiums.png" alt="Podiums Icon"
+            style="width:64px;height:64px;"></a>
       </div>
       <div id="extraLinksWrapper" class="extra-links-wrapper">
         <div class="extra-links-inner">
           <div id="extraLinks" class="social-icons extra-links" aria-hidden="true">
-            <a href="https://x.com/yobobjoerules"><img class="socials" src="/img/Twitter.png" alt="Twitter Icon"
-                style="width:80px;height:80px;"></a>
-            <a href="https://www.tiktok.com/@bobjoerules"><img class="socials" src="/img/TikTok.png" alt="TikTok Icon"
-                style="width:80px;height:80px;"></a>
+            <a href="https://www.threads.com/@bobjoerules"><img class="socials" src="/img/Threads.png"
+                alt="Threads Icon" style="width:64px;height:64px;"></a>
+            <a href="https://x.com/yobobjoerules"><img class="socials" src="/img/Twitter.png" alt="X Icon"
+                style="width:64px;height:64px;"></a>
             <a href="https://reddit.com/user/bobjoerules"><img class="socials" src="/img/Reddit.png" alt="Reddit Icon"
-                style="width:80px;height:80px;"></a>
+                style="width:64px;height:64px;"></a>
             <a href="https://www.facebook.com/yobobjoerules"><img class="socials" src="/img/Facebook.png"
-                alt="Facebook Icon" style="width:80px;height:80px;"></a>
+                alt="Facebook Icon" style="width:64px;height:64px;"></a>
             <a href="https://bsky.app/profile/bobjoerules.bsky.social"><img class="socials" src="/img/Bluesky.png"
-                alt="Bluesky Icon" style="width:80px;height:80px;"></a>
+                alt="Bluesky Icon" style="width:64px;height:64px;"></a>
+            <a href="https://www.tiktok.com/@bobjoerules"><img class="socials" src="/img/TikTok.png" alt="TikTok Icon"
+                style="width:64px;height:64px;"></a>
+            <a href="https://steamcommunity.com/id/Bobjoerules"><img class="socials" src="/img/Steam.png"
+                alt="Steam Icon" style="width:64px;height:64px;"></a>
             <a href="https://paypal.me/bobjoerules"><img class="socials" src="/img/PayPal.png" alt="PayPal Icon"
-                style="width:80px;height:80px;"></a>
+                style="width:64px;height:64px;"></a>
           </div>
         </div>
       </div>
@@ -152,14 +167,28 @@
       if (!extraLinksWrapper || !extraLinksWrapper.classList.contains("open")) {
         collapsedHeight = linksContent.offsetHeight;
       }
-      const menubarHeight = menubar ? menubar.offsetHeight : 0;
-      const availableHeight = window.innerHeight - menubarHeight;
+      let menubarTotalHeight = 0;
+      if (menubar) {
+        const ms = window.getComputedStyle(menubar);
+        menubarTotalHeight =
+          menubar.offsetHeight +
+          (parseFloat(ms.marginTop) || 0) +
+          (parseFloat(ms.marginBottom) || 0);
+      }
+      const viewportHeight = window.visualViewport
+        ? window.visualViewport.height
+        : window.innerHeight;
+      const availableHeight = viewportHeight - menubarTotalHeight;
       const topPadding = Math.max(20, Math.round((availableHeight - collapsedHeight) / 2));
       linksHero.style.paddingTop = `${topPadding}px`;
     }
 
     updateHeroSpacing();
     window.addEventListener("resize", updateHeroSpacing);
+    window.addEventListener("load", updateHeroSpacing);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", updateHeroSpacing);
+    }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(updateHeroSpacing);
     }
